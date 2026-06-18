@@ -1,7 +1,5 @@
 package com.klem.catalog.validations;
 
-import org.springframework.util.StringUtils;
-
 import javax.validation.Constraint;
 import javax.validation.ConstraintValidator;
 import javax.validation.ConstraintValidatorContext;
@@ -31,11 +29,10 @@ public @interface ListNotEmpty {
             System.out.print("\n\n\nValidate List");
             System.out.print(strs);
             return !Objects.isNull(strs) &&
-                    !strs.isEmpty() && strs.stream().noneMatch(StringUtils::isEmpty);
+                    !strs.isEmpty() && strs.stream().noneMatch(s -> s == null || s.isEmpty());
         }
 
     }
 
 }
-
 

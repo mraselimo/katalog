@@ -12,7 +12,6 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
@@ -93,17 +92,17 @@ public class CatalogController {
     ) {
         PageRequest pageRequest = PageRequest.of(page, limit, Sort.by(Sort.Direction.DESC, "createdAt"));
 
-        if(!StringUtils.isEmpty(name)) {
+        if(name != null && !name.isEmpty()) {
             Page<Vehicle> vehicles = vehicleCatalogService.searchByName(name, pageRequest);
             return vehicleResponse(vehicles);
         }
 
-        if(!StringUtils.isEmpty(category)) {
+        if(category != null && !category.isEmpty()) {
             Page<Vehicle> vehicles = vehicleCatalogService.searchByCategory(category, pageRequest);
             return vehicleResponse(vehicles);
         }
 
-        if(!StringUtils.isEmpty(description)) {
+        if(description != null && !description.isEmpty()) {
             Page<Vehicle> vehicles = vehicleCatalogService.searchByDescription(description, pageRequest);
             return vehicleResponse(vehicles);
         }
